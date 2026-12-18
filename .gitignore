@@ -1,0 +1,13 @@
+# Maven / build
+target/
+out/
+
+# IntelliJ (config locale)
+.idea/workspace.xml
+.idea/dataSources.local.xml
+.idea/dataSources/
+.idea/shelf/
+*.iml
+
+# Mac
+.DS_Store

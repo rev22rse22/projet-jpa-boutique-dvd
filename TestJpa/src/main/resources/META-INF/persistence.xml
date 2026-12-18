@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="testJpaPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+        <!-- Entites generees depuis la base (client, boutique, stock) -->
+        <class>sn.edu.ept.Actor</class>
+        <class>sn.edu.ept.Address</class>
+        <class>sn.edu.ept.Category</class>
+        <class>sn.edu.ept.City</class>
+        <class>sn.edu.ept.Country</class>
+        <class>sn.edu.ept.Customer</class>
+        <class>sn.edu.ept.Film</class>
+        <class>sn.edu.ept.FilmActor</class>
+        <class>sn.edu.ept.FilmActorId</class>
+        <class>sn.edu.ept.FilmCategory</class>
+        <class>sn.edu.ept.FilmCategoryId</class>
+        <class>sn.edu.ept.FilmText</class>
+        <class>sn.edu.ept.Inventory</class>
+        <class>sn.edu.ept.Language</class>
+        <class>sn.edu.ept.Payment</class>
+        <class>sn.edu.ept.Rental</class>
+        <class>sn.edu.ept.Staff</class>
+        <class>sn.edu.ept.Store</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+            <!-- pas de schema fixe dans l'URL : les tables sont reparties sur client, boutique et stock.
+                 yearIsDateType=false : la colonne YEAR (film.release_year) est lue comme un nombre, pas comme une date -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/?yearIsDateType=false"/>
+            <property name="jakarta.persistence.jdbc.user"
+                      value="root"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value=""/>
+            <!-- afficher les requetes SQL dans la console -->
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+            <!-- masque les avertissements "Reverting the lazy setting" (LAZY impossible sans weaving en Java SE) -->
+            <property name="eclipselink.logging.level.metadata" value="SEVERE"/>
+        </properties>
+    </persistence-unit>
+</persistence>

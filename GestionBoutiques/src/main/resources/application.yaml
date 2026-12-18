@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: GestionBoutiques
+  datasource:
+    # nouvelle base, separee de l'ancienne (client / boutique / stock)
+    url: jdbc:mysql://localhost:3306/gestion_boutiques?createDatabaseIfNotExist=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # II-3 : Hibernate genere automatiquement les tables a partir des entites
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
